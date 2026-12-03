@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@import "@fontsource-variable/golos-text";
+@import "@fontsource-variable/tektur/standard.css";
+
+/* Палитра: почти чёрный бокс и тёплый свет студийной лампы */
+@theme {
+  --color-bg: #090908;
+  --color-surface: #141412;
+  --color-surface-2: #22211e;
+  --color-line: rgb(255 248 230 / 0.09);
+  --color-fg: #f3f0e8;
+  --color-muted: #a39d90;
+  --color-accent: #ffe0a3;
+  --color-accent-ink: #1d1607;
+  --color-danger: #ff9b85;
+  --font-sans: "Golos Text Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Tektur Variable", "Golos Text Variable", ui-sans-serif, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --pad: 16px;
+  --max: 1280px;
+  /* отступ, при котором ленты начинаются ровно по краю сетки */
+  --edge: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad)));
+  /* Высота шапки вместе с вырезом экрана (в приложении на весь экран верх уходит под статус-бар) */
+  --hdr: calc(72px + env(safe-area-inset-top));
+}
+@media (min-width: 640px) { :root { --pad: 24px; } }
+@media (min-width: 1024px) { :root { --pad: 40px; } }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(80px + env(safe-area-inset-top)); background: var(--color-bg); color-scheme: dark; }
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  overflow-x: clip;
+}
+@media (min-width: 768px) { body { padding-bottom: 0; } }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; font-stretch: 112%; letter-spacing: -0.01em; line-height: 1.08; text-wrap: balance; }
+.font-display { font-stretch: 112%; }
+p { text-wrap: pretty; }
+.tnum { font-variant-numeric: tabular-nums; }
+.no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; border-radius: 8px; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+input, select { caret-color: var(--color-accent); }
+html { scrollbar-color: #3a3833 var(--color-bg); }
+
+@layer components {
+  .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+}
+
+/* Фирменная деталь: тонкая полоса света, как блик лампы на лаке */
+.beam {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(255 224 163 / 0.7) 18%, #fff6e2 50%, rgb(255 224 163 / 0.7) 82%, transparent);
+  box-shadow: 0 0 14px 1px rgb(255 224 163 / 0.35);
+}
+.beam-y {
+  width: 2px;
+  background: linear-gradient(180deg, transparent, #fff6e2 20%, #ffe0a3 80%, transparent);
+  box-shadow: 0 0 16px 2px rgb(255 224 163 / 0.45);
+}
+
+/* Фото: лёгкое приближение при наведении */
+.zoom img { transition: transform 0.7s var(--ease-out-expo); }
+@media (hover: hover) { .zoom:hover img { transform: scale(1.03); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Ползунок «до и после» */
+.ba-range { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 100%; margin: 0; cursor: ew-resize; }
+.ba-range::-webkit-slider-thumb { -webkit-appearance: none; width: 56px; height: 100vh; background: transparent; }
+.ba-range::-moz-range-thumb { width: 56px; height: 100%; background: transparent; border: 0; }
+.ba-range:focus-visible { outline: none; }
+.ba-range:focus-visible ~ .ba-handle .ba-knob { box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-accent); }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-plus { transform: rotate(45deg); }
+
+/* Сетка плашек: колонок --n, неполный последний ряд и одиночная плашка встают по центру */
+@layer components {
+  /* Сетка плашек: --n колонок. Неполный последний ряд растягивается на всю ширину ряда (пустого места нет).
+     Единственная плашка в сетке не растягивается и стоит по центру. */
+  .tiles { --g: 12px; --n: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); }
+  @media (min-width: 768px) { .tiles { --g: 16px; } }
+  .tiles > * { flex: 1 1 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); min-width: 0; }
+  .tiles > :only-child { flex-grow: 0; }
+}
+
+/* Появление заголовка без JS: работает сразу из HTML, поисковик видит текст */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.9s var(--ease-out-expo) both; }
+
+/* Переход между страницами: новая страница сразу сверху и мягко появляется */
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in 0.45s var(--ease-out-expo) both; }
+
+/* Режим приложения: без подсветки касаний, без резинки при прокрутке, без выделения интерфейса */
+html { -webkit-text-size-adjust: 100%; }
+html[data-app] { overscroll-behavior-y: none; }
+html[data-app] body { -webkit-touch-callout: none; }
+html[data-app] a, html[data-app] button { -webkit-user-select: none; user-select: none; }
+html[data-app] img { -webkit-user-drag: none; }
+
+/* Появление блоков при прокрутке (см. components/Reveal.tsx) */
+[data-rv="0"] { opacity: 0; transform: translateY(18px); }
+[data-rv="1"] { opacity: 1; transform: none; transition: opacity 0.7s var(--ease-out-expo) var(--rv-d, 0ms), transform 0.7s var(--ease-out-expo) var(--rv-d, 0ms); }
+
+/* Плавные нажатия: кнопки и плашки чуть проседают и возвращаются */
+button, a { -webkit-tap-highlight-color: transparent; }
