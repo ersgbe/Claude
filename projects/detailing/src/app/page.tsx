@@ -4,6 +4,9 @@ import { Services } from "@/components/Services";
 import { Works } from "@/components/Works";
 import { Steps } from "@/components/Steps";
 import { Calculator } from "@/components/Calculator";
+import { Usp } from "@/components/Usp";
+import { Chooser } from "@/components/Chooser";
+import { Fears } from "@/components/Fears";
 import { Packs } from "@/components/Packs";
 import { JsonLd } from "@/components/ui";
 import { Reviews } from "@/components/Reviews";
@@ -50,10 +53,13 @@ export default function Page() {
     <>
       <JsonLd data={jsonLd} />
       <Hero />
+      <Usp />
+      <Chooser border={false} />
       <Services />
       <Calculator />
       <Works limit={4} />
       <Packs id="bundles" items={site.bundles} title="Комплексы" text="Несколько услуг за один визит. Выходит дешевле, чем по отдельности." />
+      <Fears />
       <Steps />
       <Reviews />
       <Booking />
