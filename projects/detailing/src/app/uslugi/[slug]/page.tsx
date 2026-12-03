@@ -69,7 +69,12 @@ export default async function Page({ params }: Props) {
         <Head title="Другие услуги" />
         <div className="wrap">
           <Tiles cols="[--n:2] md:[--n:3] lg:[--n:5]">
-            {others.map((o) => <li key={o.slug}><ServiceCard s={o} sizes="(min-width: 1024px) 240px, 50vw" /></li>)}
+            {others.map((o, i) => {
+              // колонок: телефон 2, планшет 3, компьютер 5. Растянутая карточка шире соседей, поэтому меняем пропорцию
+              const n = others.length;
+              const wide = [n % 2 === 1 && i === n - 1 && "max-md:aspect-[8/5]", n % 3 === 2 && i >= n - 2 && "md:max-lg:aspect-[6/5]"].filter(Boolean).join(" ");
+              return <li key={o.slug}><ServiceCard s={o} sizes="(min-width: 1024px) 240px, 50vw" className={wide} /></li>;
+            })}
           </Tiles>
         </div>
       </Section>

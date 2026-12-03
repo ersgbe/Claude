@@ -2,14 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Service } from "@/site.config";
-import { rub } from "@/lib/utils";
+import { cn, rub } from "@/lib/utils";
 
 // Плашка услуги: фото, название, цена. Ведёт на страницу услуги.
-export function ServiceCard({ s, sizes = "(min-width: 1024px) 400px, 50vw" }: { s: Service; sizes?: string }) {
+export function ServiceCard({ s, sizes = "(min-width: 1024px) 400px, 50vw", className }: { s: Service; sizes?: string; className?: string }) {
   return (
     <Link
       href={`/uslugi/${s.slug}`}
-      className="zoom group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[18px] bg-surface outline-offset-4 transition-transform duration-300 hover:-translate-y-0.5 md:rounded-[22px]"
+      className={cn("zoom group relative flex aspect-[4/5] flex-col justify-end overflow-hidden rounded-[18px] bg-surface outline-offset-4 transition-transform duration-300 hover:-translate-y-0.5 md:rounded-[22px]", className)}
     >
       <Image src={s.image} alt="" fill sizes={sizes} className="object-cover" />
       <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(9_9_8/0.3)_0%,rgb(9_9_8/0)_28%,rgb(9_9_8/0.15)_50%,rgb(9_9_8/0.95)_100%)]" />

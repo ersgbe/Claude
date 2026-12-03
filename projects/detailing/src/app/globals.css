@@ -91,9 +91,12 @@ details[open] .faq-plus { transform: rotate(45deg); }
 
 /* Сетка плашек: колонок --n, неполный последний ряд и одиночная плашка встают по центру */
 @layer components {
+  /* Сетка плашек: --n колонок. Неполный последний ряд растягивается на всю ширину ряда (пустого места нет).
+     Единственная плашка в сетке не растягивается и стоит по центру. */
   .tiles { --g: 12px; --n: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); }
   @media (min-width: 768px) { .tiles { --g: 16px; } }
-  .tiles > * { flex: 0 0 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); min-width: 0; }
+  .tiles > * { flex: 1 1 calc((100% - (var(--n) - 1) * var(--g)) / var(--n)); min-width: 0; }
+  .tiles > :only-child { flex-grow: 0; }
 }
 
 /* Появление заголовка без JS: работает сразу из HTML, поисковик видит текст */
