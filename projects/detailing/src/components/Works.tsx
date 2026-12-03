@@ -23,11 +23,10 @@ export function Works({ limit, more = true }: { limit?: number; more?: boolean }
       </div>
       <div className="wrap mt-6 md:mt-12">
         <Gallery photos={photos} cols={limit === 4 ? "[--n:2] md:[--n:4]" : "[--n:2] md:[--n:3]"} />
-        {more && (
-          <div className="mt-6 flex justify-center">
-            <Link href="/raboty" className={cn(button({ variant: "ghost" }), "w-full sm:w-auto")}>Все работы <ArrowRight size={17} aria-hidden /></Link>
-          </div>
-        )}
+        <div className="mt-6 grid gap-2 sm:flex sm:justify-center">
+          <a href="#booking" className={cn(button({ size: "lg" }), "w-full sm:w-auto")}>Хочу так же</a>
+          {more && <Link href="/raboty" className={cn(button({ variant: "ghost", size: "lg" }), "w-full sm:w-auto")}>Все работы <ArrowRight size={17} aria-hidden /></Link>}
+        </div>
       </div>
     </Section>
   );

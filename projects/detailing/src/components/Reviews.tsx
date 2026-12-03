@@ -1,12 +1,13 @@
 import { site } from "@/site.config";
 import { Head, Section } from "./ui";
 import { Rail } from "./Rail";
+import { Rating } from "./Rating";
 
 // Отзывы: лента карточек. Тексты в конфиге примерные, замените на настоящие.
 export function Reviews() {
   return (
     <Section id="reviews" label="Отзывы" className="border-t border-line">
-      <Head title="Отзывы" />
+      <Head title="Отзывы" aside={<Rating className="text-[14px]" />} />
       <Rail label="Отзывы, листайте вправо">
         {site.reviews.map((r) => (
           <figure key={r.name} className="flex flex-col justify-between rounded-[20px] border border-line bg-surface p-5 md:p-7">

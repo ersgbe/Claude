@@ -5,6 +5,7 @@ import { Works } from "@/components/Works";
 import { Steps } from "@/components/Steps";
 import { Calculator } from "@/components/Calculator";
 import { Usp } from "@/components/Usp";
+import { CtaBand } from "@/components/CtaBand";
 import { Chooser } from "@/components/Chooser";
 import { Fears } from "@/components/Fears";
 import { Packs } from "@/components/Packs";
@@ -52,18 +53,21 @@ export default function Page() {
   return (
     <>
       <JsonLd data={jsonLd} />
+      {/* Порядок: предложение → доказательства → цена → снятие сомнений → запись. После крупных блоков призыв */}
       <Hero />
       <Usp />
       <Chooser border={false} />
       <Services />
-      <Calculator />
+      <CtaBand {...site.cta.afterServices} />
       <Works limit={4} />
-      <Packs id="bundles" items={site.bundles} title="Комплексы" text="Несколько услуг за один визит. Выходит дешевле, чем по отдельности." />
-      <Fears />
-      <Steps />
       <Reviews />
-      <Booking />
+      <Calculator />
+      <Packs id="bundles" items={site.bundles} title="Комплексы" text="Несколько услуг за один визит. Выходит дешевле, чем по отдельности." />
+      <Steps />
+      <Fears />
+      <CtaBand {...site.cta.afterFears} />
       <Faq />
+      <Booking />
       <Contacts />
     </>
   );

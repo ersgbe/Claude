@@ -11,11 +11,11 @@ export function Booking({ service }: { service?: string }) {
       <div className="wrap grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Телефон: сначала заголовок, потом форма, потом способы связи. На компьютере слева текст и контакты, справа форма */}
         <div className="lg:col-start-1 lg:row-start-1">
-          <h2 className="text-[28px] sm:text-[36px] lg:text-[46px]">Запись</h2>
-          <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-muted">{site.callback.text}</p>
+          <h2 className="text-[28px] sm:text-[36px] lg:text-[46px]">{site.booking.title}</h2>
+          <p className="mt-2 max-w-[440px] text-[15px] leading-relaxed text-muted">{site.booking.text}</p>
         </div>
         <div className="relative overflow-hidden rounded-[24px] border border-line bg-surface p-4 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <h3 className="mb-4 text-[20px]">Заявка на запись</h3>
+          <h3 className="mb-4 text-[20px]">{site.booking.formTitle}</h3>
           <LeadForm full source={service ? `Запись: ${service}` : "Форма записи"} service={service} />
         </div>
         <div className="lg:col-start-1 lg:row-start-2">

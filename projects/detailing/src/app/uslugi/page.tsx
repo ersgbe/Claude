@@ -8,6 +8,7 @@ import { Packs } from "@/components/Packs";
 import { Calculator } from "@/components/Calculator";
 import { Faq } from "@/components/Faq";
 import { Booking } from "@/components/Booking";
+import { CtaBand } from "@/components/CtaBand";
 import { crumbsLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default function Page() {
       <Calculator />
       <Packs id="bundles" items={site.bundles} title="Комплексы" text="Несколько услуг за один визит. Выходит дешевле, чем по отдельности." />
       <Fears />
+      <CtaBand {...site.cta.afterFears} />
       <Faq />
       <Booking />
     </>
