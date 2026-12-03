@@ -23,6 +23,8 @@ const paths = {
   key: (<><circle cx="8" cy="12" r="3.6" /><circle cx="8" cy="12" r="0.9" className="accent" /><path d="M11.6 12H21M18 12v3.2M15 12v2.4" /></>),
   // мойка: капля
   drop: (<><path d="M12 3.4s6 6.2 6 10.8a6 6 0 0 1-12 0c0-4.6 6-10.8 6-10.8Z" /><path d="M9 14.6a3 3 0 0 0 2.6 2.7" className="accent" /></>),
+  // документ: акт, смета
+  doc: (<><path d="M6.5 3.5h7l4 4v13h-11v-17Z" /><path d="M13.5 3.5v4h4" /><path d="M9.2 12.5h5.6M9.2 16h3.6" className="accent" /></>),
   // не знаю: вопрос
   question: (<><circle cx="12" cy="12" r="8.6" /><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9" /><circle cx="12" cy="16.8" r="0.5" className="accent" /></>),
   // закрытый бокс: домик с замком
