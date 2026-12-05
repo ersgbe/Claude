@@ -78,5 +78,6 @@ footer{background:var(--blue);color:#fff;overflow:hidden;padding:56px 0 32px}
 .fin{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:#cfd6ff}
 .fin a:hover{color:#fff}
 @media(max-width:980px){.grid5{grid-template-columns:repeat(2,1fr)}.step:nth-child(even){transform:none}.pr{grid-template-columns:repeat(2,1fr)}.rev{grid-template-columns:1fr}}
+@media(max-width:600px){.pr,.grid5{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){nav{display:none}section{padding:64px 0}.sit,.about .wrap,.contact .wrap{grid-template-columns:1fr}.hero h1{padding-top:44px}header .btn{display:none}.about img{max-width:420px}}
 @media(prefers-reduced-motion:reduce){.ticker{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
